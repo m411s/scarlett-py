@@ -1,6 +1,6 @@
 import scarlett_py as m
 from unittest.mock import patch
-app=m.G.Application(application_id='local.matt.Test66')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Smoke')
 app.register()
 app.live_dev=m.device()
 m.start(app)

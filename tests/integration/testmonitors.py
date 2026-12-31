@@ -16,7 +16,7 @@ def walk(widget):
         yield from walk(child)
         child = child.get_next_sibling()
 
-app = api.G.Application(application_id='local.matt.TestMonitorPair')
+app = api.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Monitors')
 app.register()
 app.live_dev=api.device()
 original = api.read()

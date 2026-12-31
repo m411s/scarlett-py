@@ -1,6 +1,6 @@
 import scarlett_py as m,meters,time
 from gi.repository import GLib
-app=m.G.Application(application_id='local.matt.CheckMeters')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Meters')
 app.register()
 m.start(app)
 x=app.mixer

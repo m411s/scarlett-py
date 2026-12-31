@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import scarlett_py as m,listen
 from unittest.mock import patch
-app=m.G.Application(application_id='local.matt.TestListen')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Listen')
 app.register()
 app.live_dev=m.device()
 def walk(w):

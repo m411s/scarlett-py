@@ -1,6 +1,6 @@
 import scarlett_py as m
 from gi.repository import GLib
-app=m.G.Application(application_id='local.matt.TestDesk')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Desk')
 app.register()
 app.live_dev=m.device()
 m.start(app)

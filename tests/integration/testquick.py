@@ -4,7 +4,7 @@ os.environ['XDG_CONFIG_HOME']=tmp.name
 import scarlett_py as m,quick as q,prefs
 from unittest.mock import patch
 from gi.repository import GLib
-app=m.G.Application(application_id='local.matt.MixQuickTest')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Quick')
 app.register()
 app.live_dev=m.device()
 m.start(app)

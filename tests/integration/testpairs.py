@@ -1,6 +1,6 @@
 import scarlett_py as m,pairs
 from itertools import product
-app=m.G.Application(application_id='local.matt.PairTest')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Pairs')
 app.register()
 app.live_dev=m.device()
 from tempfile import TemporaryDirectory

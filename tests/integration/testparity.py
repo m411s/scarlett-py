@@ -6,7 +6,7 @@ os.environ['XDG_CONFIG_HOME']=tmp.name
 import scarlett_py as api,quick,access,listen,pairs,watch
 from gi.repository import Gtk as G,GLib
 
-app=G.Application(application_id='local.matt.TestParity')
+app=G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Parity')
 app.register()
 original=api.read()
 device,data,*rest=original

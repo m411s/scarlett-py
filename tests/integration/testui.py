@@ -1,6 +1,6 @@
 import scarlett_py as m,pairs
 from gi.repository import GLib
-app=m.G.Application(application_id='local.matt.ChannelTest')
+app=m.G.Application(application_id='io.github.m411s.ScarlettPy.Tests.Ui')
 app.register()
 app.live_dev=m.device()
 from tempfile import TemporaryDirectory
