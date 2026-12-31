@@ -3,7 +3,7 @@ import os,tempfile
 from unittest.mock import patch
 tmp=tempfile.TemporaryDirectory()
 os.environ['XDG_CONFIG_HOME']=tmp.name
-import mix66 as api,quick,access,listen,pairs,watch
+import scarlett_py as api,quick,access,listen,pairs,watch
 from gi.repository import Gtk as G,GLib
 
 app=G.Application(application_id='local.matt.TestParity')

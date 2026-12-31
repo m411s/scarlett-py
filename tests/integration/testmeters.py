@@ -1,4 +1,4 @@
-import mix66 as m,meters,time
+import scarlett_py as m,meters,time
 from gi.repository import GLib
 app=m.G.Application(application_id='local.matt.CheckMeters')
 app.register()

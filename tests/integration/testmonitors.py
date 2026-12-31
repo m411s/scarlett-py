@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 tmp = TemporaryDirectory()
 os.environ['XDG_CONFIG_HOME'] = tmp.name
-import mix66 as api
+import scarlett_py as api
 import prefs
 import quick
 

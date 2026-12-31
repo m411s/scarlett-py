@@ -1,4 +1,4 @@
-import mix66 as m,pairs
+import scarlett_py as m,pairs
 from gi.repository import GLib
 app=m.G.Application(application_id='local.matt.ChannelTest')
 app.register()

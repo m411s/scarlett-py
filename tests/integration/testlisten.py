@@ -1,6 +1,6 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import mix66 as m,listen
+import scarlett_py as m,listen
 from unittest.mock import patch
 app=m.G.Application(application_id='local.matt.TestListen')
 app.register()

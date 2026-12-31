@@ -81,7 +81,7 @@ def group(*children):
 
 class Mixer:
     def __init__(self,app):
-        self.win=G.ApplicationWindow(application=app,title='Mix 6i6',default_width=1120,default_height=810)
+        self.win=G.ApplicationWindow(application=app,title='scarlett-py',default_width=1120,default_height=810)
         self.win.add_css_class("mix-window")
         quick.palette(self.win)
         self.status=label('',0,'tag')
@@ -112,7 +112,7 @@ class Mixer:
         self.settings.set_tooltip_text('Ctrl+,')
         self.reload=button('Neu laden',self.reload_state)
         self.device_label=label('Scarlett 6i6 Gen 2',style='device',expand=True)
-        head=row(desk.brand(),label('Mix 6i6',0,'brand'),self.device_label,self.status,self.lock,self.settings)
+        head=row(desk.brand(),label('scarlett-py',0,'brand'),self.device_label,self.status,self.lock,self.settings)
         sc=G.ScrolledWindow(vexpand=True,child=self.body)
         self.adaptive=[]
         self.viewport=sc.get_hadjustment()
@@ -532,7 +532,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['--probe']:
         print(quick.diagnostics(read()))
         sys.exit(0)
-    app=G.Application(application_id='local.matt.Mix66')
+    app=G.Application(application_id='io.github.m411s.ScarlettPy')
     app.background='--tray' in sys.argv
     if app.background:sys.argv.remove('--tray')
     app.connect('startup',tray_start)

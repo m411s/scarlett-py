@@ -1,4 +1,4 @@
-import mix66 as m
+import scarlett_py as m
 from gi.repository import GLib
 app=m.G.Application(application_id='local.matt.TestDesk')
 app.register()

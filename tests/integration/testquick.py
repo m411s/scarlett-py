@@ -1,7 +1,7 @@
 import tempfile,os
 tmp=tempfile.TemporaryDirectory()
 os.environ['XDG_CONFIG_HOME']=tmp.name
-import mix66 as m,quick as q,prefs
+import scarlett_py as m,quick as q,prefs
 from unittest.mock import patch
 from gi.repository import GLib
 app=m.G.Application(application_id='local.matt.MixQuickTest')

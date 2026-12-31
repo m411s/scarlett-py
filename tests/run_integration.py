@@ -16,15 +16,15 @@ def run_case(case):
     os.chdir(ROOT / 'src')
     sys.path.insert(0, str(ROOT / 'src'))
     if case.name != 'testindicator.py':
-        import mix66
-        original = mix66.alsa
+        import scarlett_py
+        original = scarlett_py.alsa
 
         def read_only(card, *args):
             if args != ('contents',):
                 raise PermissionError('Only ALSA reads are allowed during tests')
             return original(card, *args)
 
-        mix66.alsa = read_only
+        scarlett_py.alsa = read_only
     runpy.run_path(str(case))
 
 

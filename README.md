@@ -23,8 +23,8 @@ systems with a recent GTK 4, install the packages below.
 sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 alsa-utils
 git clone https://github.com/m411s/scarlett-py.git
 cd scarlett-py
-/usr/bin/python3 src/mix66.py --probe
-/usr/bin/python3 src/mix66.py
+/usr/bin/python3 src/scarlett_py.py --probe
+/usr/bin/python3 src/scarlett_py.py
 ```
 
 Connect exactly one supported interface. The Linux ALSA driver must expose the
@@ -41,14 +41,19 @@ Choose Quit in the tray to stop the application.
 
 ## Compatibility and privacy
 
-The application retains the Mix 6i6 runtime names for compatibility. Local
-settings, per-device permissions and isolation recovery files live under
-`$XDG_CONFIG_HOME/mix66` (normally `~/.config/mix66`). File names can contain
+Local settings, per-device permissions and isolation recovery files live under
+`$XDG_CONFIG_HOME/scarlett-py` (normally `~/.config/scarlett-py`). File names can contain
 USB serial numbers. Keep that directory private. No audio is recorded.
 
+When upgrading from an earlier installation, quit the app and back up
+the current configuration. Move the complete Python settings directory to
+`scarlett-py` and the shared directory to `scarlett-shared` under the same
+configuration root. Preserve existing destinations. Update the login
+entry to launch `src/scarlett_py.py --tray`.
+
 Opt into display sharing in each participating app. The shared file
-`mix66-shared/appearance.json` contains only language, theme and icon.
-Updated frontends coordinate writes via `mix66-shared/control.lock` under
+`scarlett-shared/appearance.json` contains only language, theme and icon.
+Updated frontends coordinate writes via `scarlett-shared/control.lock` under
 the same configuration root. During isolation, use the initiating app to
 clear mute and solo. Other ALSA tools can bypass this advisory lock.
 

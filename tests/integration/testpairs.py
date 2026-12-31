@@ -1,4 +1,4 @@
-import mix66 as m,pairs
+import scarlett_py as m,pairs
 from itertools import product
 app=m.G.Application(application_id='local.matt.PairTest')
 app.register()

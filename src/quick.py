@@ -245,8 +245,8 @@ def settings_content(app,w,b):
     w.login_handler=w.login.connect('toggled',change_login)
     b.append(ui.panel('Autostart','digital',w.login))
     try:
-        import mix66
-        dev=mix66.device()
+        import scarlett_py
+        dev=scarlett_py.device()
         access.entry(dev)
     except (OSError,ValueError,RuntimeError):
         auto=ui.text('Für diese Option ein eindeutig erkennbares Scarlett anschliessen.','caption')
@@ -420,7 +420,7 @@ def action(app,api,toggle=False):
     w.present()
 
 def error(app,e):
-    p=panel(app,'fault','Mix 6i6')
+    p=panel(app,'fault','scarlett-py')
     if p:
         w,b=p
         b.append(G.Label(label=tr('Ausgänge prüfen. Änderung eventuell unvollständig.'),wrap=True))

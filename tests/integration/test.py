@@ -1,4 +1,4 @@
-import mix66 as m
+import scarlett_py as m
 from unittest.mock import patch
 app=m.G.Application(application_id='local.matt.Test66')
 app.register()

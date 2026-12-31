@@ -1,6 +1,6 @@
 import json,os
 from pathlib import Path
-path=Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'mix66/settings.json'
+path=Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'scarlett-py/settings.json'
 def load():
     global language,theme,icon,monitor_link,sync_display
     try:data=json.loads(path.read_text())
@@ -12,7 +12,7 @@ def load():
     language='en'  if data.get('language')=='en' else 'de'
     theme=data.get('theme','system')
     if theme not in ('system','dark','light'):theme='system'
-shared=path.parent.parent/'mix66-shared/appearance.json'
+shared=path.parent.parent/'scarlett-shared/appearance.json'
 def pull():
     global language,theme,icon
     if not sync_display:return False
@@ -85,7 +85,7 @@ Quelle für alle Mixe|Source for all mixes
 Spitzenwerte bleiben 0,85 s sichtbar · Ausgangspegel vor der analogen Absenkung.|Peak hold 0.85 s · Output levels before analogue attenuation.
 Kanäle koppeln oder trennen wirkt sofort. Stereo übernimmt den tieferen Pegel.|Linking or splitting takes effect immediately. Stereo uses the lower level.
 Pegel wirken sofort. Quellen mit Übernehmen bestätigen.|Levels change immediately. Confirm sources with Apply.
-Mix 6i6 öffnen|Open Mix 6i6
+scarlett-py öffnen|Open scarlett-py
 Fenster ausblenden|Hide window
 Bei Anmeldung starten|Start at login
 Beenden|Quit

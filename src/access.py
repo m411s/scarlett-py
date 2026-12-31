@@ -16,7 +16,7 @@ def release(app):
 def transaction(app,owner=None):
     guard=getattr(app,'control_guard',None)
     if guard is None:
-        directory=prefs.path.parent.parent/'mix66-shared'
+        directory=prefs.path.parent.parent/'scarlett-shared'
         directory.mkdir(parents=True,exist_ok=True)
         guard=(directory/'control.lock').open('a+')
         try:fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)

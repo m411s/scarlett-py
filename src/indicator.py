@@ -12,8 +12,8 @@ if '--enable' in sys.argv:
     autostart(True)
     sys.exit()
 
-indicator=AI.Indicator.new('mix66',str(root/'mix66.svg'),AI.IndicatorCategory.HARDWARE)
-indicator.set_title('Mix 6i6')
+indicator=AI.Indicator.new('scarlett-py',str(root/'scarlett-py.svg'),AI.IndicatorCategory.HARDWARE)
+indicator.set_title('scarlett-py')
 menu=Gtk.Menu()
 labels={}
 def command(label,key):
@@ -22,7 +22,7 @@ def command(label,key):
     item.connect('activate',lambda *_:print(key,flush=True))
     menu.append(item)
     return item
-open_item=command('Mix 6i6 öffnen','open')
+open_item=command('scarlett-py öffnen','open')
 command('Fenster ausblenden','hide')
 menu.append(Gtk.SeparatorMenuItem())
 volume=command('Monitorlautstärke','volume')
@@ -41,8 +41,8 @@ def render():
     if prefs.icon=='speaker':
         name='audio-volume-muted-symbolic' if status=='on' else 'audio-volume-high-symbolic'
     else:
-        name=str(root/('mix66-white.svg' if prefs.icon=='white' else 'mix66.svg'))
-    indicator.set_icon_full(name,'Mix 6i6')
+        name=str(root/('scarlett-py-white.svg' if prefs.icon=='white' else 'scarlett-py.svg'))
+    indicator.set_icon_full(name,'scarlett-py')
 def update(line):
     global status,gain
     if line=="refresh":
