@@ -1,7 +1,7 @@
 # scarlett-py
 
 An independent Linux mixer for the Focusrite Scarlett 6i6 (2nd Gen), built with Python and GTK 4.
-The primary Rust implementation lives in [scarlett-rs](https://github.com/m411s/scarlett-rs/tree/feat/linux-mixer).
+The primary Rust implementation lives in [scarlett-rs](https://github.com/m411s/scarlett-rs).
 Neither project is affiliated with Focusrite.
 
 ## Features
