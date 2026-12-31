@@ -1,0 +1,71 @@
+# scarlett-py
+
+An independent Linux mixer for the Focusrite Scarlett 6i6 (2nd Gen), built with Python and GTK 4.
+The primary Rust implementation lives in [scarlett-rs](https://github.com/m411s/scarlett-rs/tree/feat/linux-mixer).
+Neither project is affiliated with Focusrite.
+
+## Features
+
+- Monitor live inputs through the interface without starting a recording session.
+- Mix mono channels or stereo pairs, adjust level and pan, and use mute and solo.
+- Set Line/Inst and Pad for inputs 1 and 2. Link monitor gains while preserving their offset.
+- Inspect peak meters, routing, USB capture assignments and device diagnostics.
+- Adjust monitor volume with the tray wheel or toggle mute with a middle click on supported desktops.
+- Choose English or German and a system, light or dark theme.
+
+## Run on Linux
+
+Use the distribution Python with PyGObject, GTK 4, Cairo, ALSA and the GTK 3
+Ayatana AppIndicator bindings for the separate tray process. On Debian-based
+systems with a recent GTK 4, install the packages below.
+
+```sh
+sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 alsa-utils
+git clone https://github.com/m411s/scarlett-py.git
+cd scarlett-py
+/usr/bin/python3 src/mix66.py --probe
+/usr/bin/python3 src/mix66.py
+```
+
+Connect exactly one supported interface. The Linux ALSA driver must expose the
+Scarlett mixer controls. The probe only reads device state. A new configuration
+starts read-only. A previous per-device startup permission still applies.
+Lower monitor and headphone levels before enabling live controls. Faders,
+solo, mute and input settings take effect immediately. Review routing changes
+before applying them. Clear isolation before quitting or disconnecting.
+
+Use Ctrl+1 through Ctrl+8 to switch pages and Ctrl+, for settings. Start with
+`--tray` for background operation. Enable login startup in Settings on a
+desktop with a tray host. Disable it before moving or removing the checkout.
+Choose Quit in the tray to stop the application.
+
+## Compatibility and privacy
+
+The application retains the Mix 6i6 runtime names for compatibility. Local
+settings, per-device permissions and isolation recovery files live under
+`$XDG_CONFIG_HOME/mix66` (normally `~/.config/mix66`). File names can contain
+USB serial numbers. Keep that directory private. No audio is recorded.
+
+Opt into display sharing in each participating app. The shared file
+`mix66-shared/appearance.json` contains only language, theme and icon.
+Updated frontends coordinate writes via `mix66-shared/control.lock` under
+the same configuration root. During isolation, use the initiating app to
+clear mute and solo. Other ALSA tools can bypass this advisory lock.
+
+## Tests
+
+Run the hardware-free tests from the project root.
+
+```sh
+/usr/bin/python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+For a graphical session with a connected 6i6, run
+`/usr/bin/python3 tests/run_integration.py`. These checks expect the reference
+routing with analogue 3/4 on mixer slots 3/4 and analogue 1/2 on slots 5/6.
+The runner isolates preferences and blocks ALSA writes. Run integration
+checks through the runner only.
+
+## License
+
+[MIT](LICENSE)
