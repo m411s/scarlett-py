@@ -13,17 +13,28 @@ def gains(keys, data, key, target, linked):
     return {k: data[k] + delta for k in keys}
 
 
-def toggle(m):
-    check = G.CheckButton(label=tr('OUT 1 + 2 · Stereo'), active=prefs.monitor_link)
+def linked(first):
+    return prefs.monitor_link if first==1 else prefs.link_34
+
+
+def keys(m,first):
+    return [next(k for k in m.d if k.startswith(f'Line {i:02} (')) for i in (first,first+1)]
+
+
+def toggle(m,first=1):
+    check = G.CheckButton(label=f'OUT {first} + {first+1} · Stereo', active=linked(first))
     check.navigation=True
     check.set_tooltip_text(tr('Ein Fader für beide Ausgänge. Der Pegelunterschied bleibt erhalten.'))
 
     def changed(widget):
         try:
-            prefs.save(prefs.language, prefs.theme, linked=widget.get_active())
+            if first==1:
+                prefs.save(prefs.language, prefs.theme, linked=widget.get_active())
+            else:
+                prefs.save(prefs.language, prefs.theme, linked_34=widget.get_active())
         except OSError as error:
             with widget.handler_block(handler):
-                widget.set_active(prefs.monitor_link)
+                widget.set_active(linked(first))
             m.notice.set_text(str(error))
         else:
             m.show(m.page)
@@ -35,13 +46,13 @@ def toggle(m):
 def bind(m, keys, key, scale, display):
     def moved(widget):
         reference = max(keys, key=m.d.get) if key is None else key
-        values = gains(keys, m.d, reference, round(widget.get_value()), prefs.monitor_link)
+        values = gains(keys, m.d, reference, round(widget.get_value()), key is None)
         m.live_controls(values)
         # Reflect the actual levels after clamping or a rejected edit.
         sync(m)
 
     handler = scale.connect('value-changed', moved)
-    m.monitor_faders[key] = (scale, handler, display)
+    m.monitor_faders[tuple(keys) if key is None else key] = (scale, handler, display)
 
 
 def numeric(scale,mix=False):
@@ -68,20 +79,22 @@ def numeric(scale,mix=False):
     refresh()
     return entry
 
-def master(m, compact=False):
-    import quick,listen,sections
+def master(m, compact=False,first=1):
+    import listen,sections
+    pair=keys(m,first)
+    bus=listen.OUTPUT if first==1 else listen.SECOND
     text=G.Label()
-    muted=all(m.snap[1][k]=='on' for k in quick.mute)
+    muted=all(m.snap[1][listen.line(i)]=='on' for i in (first,first+1))
     mute=G.ToggleButton(label=tr('Monitore stummschalten'),active=muted)
     mute.add_css_class('choice')
-    mute.connect('clicked',lambda *_:listen.master_mute(m))
+    mute.connect('clicked',lambda *_:listen.master_mute(m,bus))
 
     def show_levels():
-        l,r=(m.d[k] for k in quick.vol)
+        l,r=(m.d[k] for k in pair)
         text.set_text(f'L {l-127}   R {r-127} dB')
         return max(l,r)
     if compact:
-        m.refresh_master=show_levels
+        m.refresh_master[first]=show_levels
         show_levels()
         return sections.box(mute,text,gap=6)
     slider=G.Scale.new_with_range(G.Orientation.HORIZONTAL,0,127,1)
@@ -89,7 +102,7 @@ def master(m, compact=False):
     slider.set_hexpand(True)
 
     def move(w):
-        data=gains(quick.vol,m.d,max(quick.vol,key=m.d.get),round(w.get_value()),True)
+        data=gains(pair,m.d,max(pair,key=m.d.get),round(w.get_value()),True)
         m.live_controls(data)
         sync(m)
 
@@ -97,16 +110,15 @@ def master(m, compact=False):
     def refresh():
         with slider.handler_block(handler):
             slider.set_value(show_levels())
-    m.refresh_master=refresh
+    m.refresh_master[first]=refresh
     refresh()
-    return sections.box(G.Label(label='OUT 1 + 2'),slider,numeric(slider),mute,text,gap=6)
+    return sections.box(G.Label(label=f'OUT {first} + {first+1}'),slider,numeric(slider),mute,text,gap=6)
 
 
 def sync(m):
-    import quick
     for k,(scale,handler,draw) in m.monitor_faders.items():
-        value=max(m.d[key] for key in quick.vol) if k is None else m.d[k]
+        value=max(m.d[key] for key in k) if isinstance(k,tuple) else m.d[k]
         with scale.handler_block(handler):
             scale.set_value(value)
         draw(value)
-    if m.refresh_master:m.refresh_master()
+    for refresh in m.refresh_master.values():refresh()

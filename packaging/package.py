@@ -17,7 +17,7 @@ out.mkdir(exist_ok=True)
 name = f"scarlett-py-{VERSION}-linux"
 archive = out / (name + ".zip")
 with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
-    for doc in ("README.md", "LICENSE"):
+    for doc in ("README.md", "LICENSE", "docs/mixer.png"):
         bundle.write(root / doc, f"{name}/{doc}")
     for source in sorted((root / "src").iterdir()):
         if source.suffix in (".py", ".svg") and source.is_file() and not source.is_symlink():

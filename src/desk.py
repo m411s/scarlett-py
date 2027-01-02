@@ -80,8 +80,17 @@ def title(text,style=''):
 def desk(m,button):
     m.meters.bars=[]
     m.meters.state=title('','tag')
-    dest=[m.base[f'Analogue Output {i:02}'] for i in (1,2)]
-    target='OUT 1 / 2   •   '+'   /   '.join(dest)
+    first_out=prefs.output_pair+1
+    output_ids=(first_out,first_out+1)
+    output_bus=listen.OUTPUT if first_out==1 else listen.SECOND
+    signals=[f'Analogue Output {i:02}' for i in output_ids]
+    dest=[m.base[key] for key in signals]
+    def choose_outputs(first):
+        try:
+            prefs.save(prefs.language,prefs.theme,selected=first-1)
+            m.show('Mixer')
+        except OSError as error:
+            m.notice.set_text(str(error))
     def select(bus):
         m.bus=bus
         m.show('Mixer')
@@ -92,13 +101,14 @@ def desk(m,button):
         if m.bus==bus:b.add_css_class('selected')
         tabs.append(b)
     tabs.prepend(title('MIX   ','sub'))
-    out=title(target,'sub')
-    out.set_hexpand(True)
-    out.set_xalign(1)
     buses=tabs
-    tabs=stack(vertical=False,gap=5)
-    tabs.append(out)
-    tabs.append(monitors.toggle(m))
+    tabs=stack(title('OUT','sub'),vertical=False,gap=5)
+    for first in (1,3):
+        choice=button(f'{first} + {first+1}',lambda first=first:choose_outputs(first))
+        choice.navigation=True
+        if first==first_out:choice.add_css_class('selected')
+        tabs.append(choice)
+    tabs.append(monitors.toggle(m,first_out))
     channels=G.MenuButton(label=tr('Kanäle'))
     tabs.append(channels)
     pop=G.Popover()
@@ -243,7 +253,7 @@ def desk(m,button):
             level.connect('value-changed',changed)
         center=stack(level,ruler(output),meters,vertical=False,gap=5)
         center.set_halign(G.Align.CENTER)
-        slots=[int(signals[0][-2:])] if output else sorted({int(k[-2:]) for k in keys})
+        slots=[int(signal[-2:]) for signal in signals] if output else sorted({int(k[-2:]) for k in keys})
         if not output:
             affected=[f'Mix {bus} Input {i:02}' for i in slots for bus in m.bus]
             affected.extend(f'Mixer Input {i:02}' for i in slots)
@@ -252,11 +262,7 @@ def desk(m,button):
                 for control in (level,pan,centre):
                     control.set_sensitive(False)
                     control.set_tooltip_text(tr('Zuerst die Kanaländerung übernehmen oder verwerfen.'))
-        if output and len(keys)==2:
-            mute=stack(title('L','sub'),listen.controls(m,listen.OUTPUT,[1]),
-                       title('R','sub'),listen.controls(m,listen.OUTPUT,[2]),vertical=False,gap=4)
-        else:
-            mute=listen.controls(m,listen.OUTPUT if output else m.bus,slots)
+        mute=listen.controls(m,output_bus if output else m.bus,slots)
         hardware=[]
         for signal in signals:
             if signal not in ('Analogue 1','Analogue 2'):continue
@@ -292,7 +298,7 @@ def desk(m,button):
         elif subtitle.startswith('PLAYBACK'):card.add_css_class('playback')
         elif subtitle.startswith('DIGITAL'):card.add_css_class('digital')
         (outputs if output else strips).append(card)
-    output_keys=[next(k for k in m.d if k.startswith(f'Line {i:02} (')) for i in (1,2)]
+    output_keys=monitors.keys(m,first_out)
     headers=None
     pans=G.SizeGroup(mode=G.SizeGroupMode.VERTICAL)
     values=G.SizeGroup(mode=G.SizeGroupMode.VERTICAL)
@@ -317,12 +323,12 @@ def desk(m,button):
                         strip(f'{prefix} {n} + {n+1}',tag,[a,d],[s,slots.pop(j)],'L     •     R')
                         continue
                 strip(f'{prefix} {n}',tag,[a,b],[s],'mono')
-        if prefs.monitor_link:
-            strip('OUT 1 + 2','MONITOR  ·  STEREO',output_keys,
-                  ['Analogue Output 01','Analogue Output 02'],f'L · {dest[0]}    R · {dest[1]}',True)
+        if monitors.linked(first_out):
+            strip(f'OUT {first_out} + {first_out+1}','MONITOR  ·  STEREO',output_keys,
+                  signals,f'L · {dest[0]}    R · {dest[1]}',True)
         else:
-            for i,key in enumerate(output_keys,1):
-                strip('OUT '+str(i),'MONITOR',[key],[f'Analogue Output {i:02}'],('L' if i==1 else 'R')+'   ·   '+dest[i-1],True)
+            for side,i in enumerate(output_ids):
+                strip(f'OUT {i}','MONITOR',[output_keys[side]],[signals[side]],('L' if side==0 else 'R')+'   ·   '+dest[side],True)
     rebuild()
     strips.set_homogeneous(True)
     scroll=G.ScrolledWindow(child=strips,hexpand=True,propagate_natural_width=False,min_content_width=184)
@@ -360,4 +366,4 @@ def desk(m,button):
         m.adaptive.append(adapt)
         adapt(m.viewport.get_page_size())
         return group
-    return stack(adaptive(buses,tabs),adaptive(pair_box,monitors.master(m,compact=prefs.monitor_link)),nav,console,gap=6)
+    return stack(adaptive(buses,tabs),adaptive(pair_box,monitors.master(m,compact=monitors.linked(first_out),first=first_out)),nav,console,gap=6)

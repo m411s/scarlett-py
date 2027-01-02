@@ -5,13 +5,14 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import tempfile
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 import zipfile
 
-VERSION = "0.3.0"
+import recovery
+
+VERSION = "0.3.1"
 ROOT = Path(__file__).resolve().parent
 API = "https://api.github.com/repos/m411s/scarlett-py/releases/latest"
 DOWNLOAD = "https://github.com/m411s/scarlett-py/releases/download"
@@ -96,23 +97,7 @@ def replace_sources(data, prefix, root):
                 compile(content, name, "exec")
             (stage / name).write_bytes(content)
             names.add(name)
-        if not {"scarlett_py.py", "indicator.py", "updates.py", "prefs.py", "quick.py"} <= names:
+        if not {"scarlett_py.py", "indicator.py", "updates.py", "prefs.py", "quick.py", "recovery.py"} <= names:
             raise ValueError("Incomplete release")
         (stage / "scarlett_py.py").chmod(0o755)
-        backup = Path(tempfile.mkdtemp(prefix="before-" + VERSION + "-", dir=root))
-        for name in names:
-            if (root / name).exists():
-                shutil.copy2(root / name, backup / name)
-        changed = []
-        try:
-            for name in sorted(names):
-                os.replace(stage / name, root / name)
-                changed.append(name)
-        except Exception:
-            for name in reversed(changed):
-                if (backup / name).exists():
-                    shutil.copy2(backup / name, root / name)
-                else:
-                    (root / name).unlink()
-            raise
-        return backup
+        return recovery.install(root, stage, names, VERSION)

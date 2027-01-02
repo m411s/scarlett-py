@@ -32,10 +32,11 @@ def card(name):
 def control(name,style):
     return next(w for w in walk(card(name)) if w.has_css_class(style))
 with TemporaryDirectory() as tmp,patch.object(listen,'filename',return_value=Path(tmp)/'state'),patch.object(m,'write',side_effect=fake):
-    x.change('Line In 1 Pad','on')
+    pending_pad = 'off' if original[1]['Line In 1 Pad']=='on' else 'on'
+    x.change('Line In 1 Pad',pending_pad)
     control('IN 3 + 4','fader').set_value(147)
     assert writes[-1]=={'Mix A Input 03':147,'Mix B Input 04':147}
-    assert x.changes()=={'Line In 1 Pad':'on'}
+    assert x.changes()=={'Line In 1 Pad':pending_pad}
     pan=control('IN 1','pan')
     for position,expected in [(-184,[160,0]),(184,[0,160]),(0,[160,160]),(-40,[160,120])]:
         pan.set_value(position)
@@ -64,7 +65,7 @@ with TemporaryDirectory() as tmp,patch.object(listen,'filename',return_value=Pat
         w=next(w for w in walk(x.body) if isinstance(w,m.G.Scale))
         w.set_value(90)
         assert 90 in writes[-1].values()
-    assert x.changes()=={'Line In 1 Pad':'on'}
+    assert x.changes()=={'Line In 1 Pad':pending_pad}
     assert raw[0][1]['Line In 1 Pad']==original[1]['Line In 1 Pad']
 assert original==m.read()
 print('PASS simulated writes',len(writes))

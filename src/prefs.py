@@ -2,10 +2,12 @@ import json,os
 from pathlib import Path
 path=Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'scarlett-py/settings.json'
 def load():
-    global language,theme,scheme,icon,monitor_link,sync_display
+    global language,theme,scheme,icon,monitor_link,link_34,output_pair,sync_display
     try:data=json.loads(path.read_text())
     except (OSError,ValueError):data={}
     sync_display=data.get('sync_display') is True
+    link_34=data.get('link_34') is True
+    output_pair=2 if data.get('output_pair')==2 else 0
     monitor_link=data.get('monitor_link') is True
     scheme="graphite" if data.get("scheme")=="graphite" else "scarlett"
     icon=data.get('icon','red')
@@ -27,7 +29,7 @@ def pull():
     return True
 load()
 pull()
-def save(lang,mode,style=None,linked=None,share=None,colour=None):
+def save(lang,mode,style=None,linked=None,share=None,colour=None,linked_34=None,selected=None):
     colour=scheme if colour is None else colour
     sync=sync_display if share is None else share
     if sync and (not shared.exists() or (sync_display and (lang,mode,style or icon,colour)!=(language,theme,icon,scheme))):
@@ -38,6 +40,8 @@ def save(lang,mode,style=None,linked=None,share=None,colour=None):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(dict(language=lang,theme=mode,scheme=colour,icon=style or icon,sync_display=sync,
+                                   link_34=link_34 if linked_34 is None else linked_34,
+                                   output_pair=output_pair if selected is None else selected,
                                    monitor_link=monitor_link if linked is None else linked)))
     tmp.replace(path)
     load()
@@ -51,6 +55,8 @@ Neuester Release|Latest release
 Versionshinweise|Release notes
 Jetzt aktualisieren|Update now
 Jetzt neu starten|Restart now
+Vorherige Version wiederherstellen|Restore previous version
+Vorherige Version wiederhergestellt. Neustart ausstehend.|Previous version restored. Restart when ready.
 DEB in der Paketverwaltung öffnen|Open DEB in package manager
 DMG laden und öffnen|Download and open DMG
 GitHub wird geprüft…|Checking GitHub…
