@@ -79,8 +79,8 @@ class Bar:
     def draw(self,area,c,w,h):
         for i in range(40):
             db=-60+1.5*i
-            color=(1,.3,.33) if db>=-3 else (1,.75,.22) if db>=-12 else (.22,.86,.7)
-            c.set_source_rgb(*(color if self.level>db else (.19,.23,.29)))
+            color=(1,.3,.33) if db>=-3 else (1,.75,.22) if db>=-12 else (.45,.76,.57)
+            c.set_source_rgb(*(color if self.level>db else (.235,.24,.25)))
             c.rectangle(i*w/40,3,max(1,w/40-2),h-6)
             c.fill()
         if self.peak>-60:

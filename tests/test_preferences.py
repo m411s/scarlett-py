@@ -35,9 +35,15 @@ class Preferences(unittest.TestCase):
         p = self.prefs
         p.save('en', 'light', 'white', linked=True, share=True)
         self.assertEqual(json.loads(p.shared.read_text()),
-                         dict(language='en', theme='light', icon='white'))
+                         dict(language='en', theme='light', scheme='scarlett', icon='white'))
+        peer = load_preferences()
+        p.save('en', 'light', colour='graphite')
+        self.assertTrue(peer.pull())
+        self.assertEqual(peer.scheme, 'graphite')
+        self.assertTrue(load_preferences().monitor_link)
         p.shared.write_text('{"language":"de","theme":"dark","icon":"red","monitor_link":false}')
         self.assertTrue(p.pull())
+        self.assertEqual(p.scheme, "scarlett")
         self.assertEqual((p.language, p.theme, p.icon), ('de', 'dark', 'red'))
         self.assertTrue(p.monitor_link)
 

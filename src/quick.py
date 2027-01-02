@@ -29,95 +29,84 @@ def theme():
         theme.css=G.CssProvider()
         G.StyleContext.add_provider_for_display(Gdk.Display.get_default(),theme.css,600)
     theme.css.load_from_data(b"""
-    .mix-window {background-color:mix(@theme_bg_color,#40618b,0.055);}
-    .mix-window.dark {background:#12171f;color:#eaf0f9;}
-    .mix-window.light {background:#f0f4f9;color:#172133;}
-    .mix-window.dark .strip {background:#202631;}
+    .mix-window {background-color:@theme_bg_color;}
+    .mix-window.dark {background:#171719;color:#f3f3f4;}
+    .mix-window.light {background:#f4f4f6;color:#1a1a1d;}
     .mix-window.light .strip {background:white;}
-    .mix-window.dark .strip button:not(.muted):not(.solo) {background:#313a49;color:#eaf0f9;}
-    .mix-window.dark .strip button:hover:not(.muted):not(.solo) {background:#424e61;}
-    .mix-window.light .strip .category {color:#006959;}
-    .mix-window.light .strip.output .category {color:#b6344b;}
-    .mix-window.light .strip.playback .category {color:#6444b0;}
     .section {padding:15px;border-radius:12px;background:alpha(currentColor,0.045);border:1px solid alpha(currentColor,0.12);}
-    .mix-window.dark .section {background:#202631;}
+    .mix-window.dark .section {background:#262628;}
     .mix-window.light .section {background:#fff;}
     .section-title {font-size:17px;font-weight:700;}
     .stripe {border-radius:2px;}
-    .input .stripe {background:#2dbfa0;}
-    .output .stripe {background:#ed7385;}
-    .usb .stripe {background:#a48cee;}
-    .digital .stripe {background:#65acec;}
-    .dark .input .section-title {color:#58e2c4;}
-    .dark .output .section-title {color:#ff8b98;}
-    .dark .usb .section-title {color:#b7a5ff;}
-    .dark .digital .section-title {color:#8acbff;}
-    .light .input .section-title {color:#006959;}
-    .light .output .section-title {color:#b6344b;}
-    .light .usb .section-title {color:#6444b0;}
-    .light .digital .section-title {color:#245788;}
     .caption {font-size:12px;opacity:0.8;}
     .section scale {padding:8px 7px;}
     .section scale trough {background:alpha(currentColor,0.18);min-height:5px;border:none;}
-    .mix-window scale highlight,.section switch:checked {background:#148471;}
-    .section scale slider,.section switch slider {background:#d8e1ee;border:1px solid #76859a;}
+    .section scale slider,.section switch slider {background:#e5e5e7;border:1px solid #88888d;}
     .section button, .section dropdown {border-radius:6px;}
-    .dark .section button {background:#313a49;color:#eaf0f9;}
-    .dark .section button:hover {background:#424e61;}
-    .section button.selected,.section button.choice:checked {background:#136759;color:white;}
+    .dark .section button {background:#3a3a3e;color:#f3f3f4;}
+    .dark .section button:hover {background:#48484d;}
     .section button.choice {background:transparent;box-shadow:none;min-width:90px;font-weight:600;}
-    .section button.choice:hover {background:alpha(#28bb9a,0.18);}
-    .section button.choice:checked:hover {background:#197c69;}
+    .section button.choice:hover {background:alpha(#88888a,0.18);}
     .section .numeric {font-size:13px;}
     .mix-window .brand {font-size:23px;font-weight:800;}
     .mix-window .device {opacity:0.8;font-size:13px;}
     .nav button {background:none;box-shadow:none;border:none;border-radius:0;
-        border-bottom:3px solid transparent;padding:5px 10px;font-weight:600;}
+    border-bottom:3px solid transparent;padding:5px 10px;font-weight:600;}
     .nav button:hover {background:alpha(currentColor,0.06);}
-    .mix-window .nav button.selected {background:alpha(#28bb9a,0.11);border-color:#18b296;color:inherit;}
     .nav {border-bottom:1px solid alpha(currentColor,0.18);}
     .buses button {padding:3px 10px;min-width:32px;}
-    button.selected {background:#136759;color:white;}
     button.ms {padding:4px 7px;min-width:25px;font-weight:bold;border-radius:7px;}
     button.muted {background:#be324e;color:white;}
     button.solo {background:#ffd54e;color:#202020;}
     button.dimmed {box-shadow:inset 0 0 0 1px #dd566a;}
     button.pair {padding:4px 9px;}
     .panel,.strip {background:alpha(currentColor,0.055);border-radius:12px;
-        border:1px solid alpha(currentColor,0.12);}
+    border:1px solid alpha(currentColor,0.12);}
     .strip button.flat {padding:1px 5px;min-height:22px;min-width:24px;}
-    .strip {padding:8px 10px;min-width:133px;border-top:3px solid #28bc9e;}
-    .strip.digital {border-top-color:#589ee1;}
-    .strip.digital .category {color:mix(currentColor,#589ee1,0.65);}
+    .strip {padding:8px 10px;min-width:133px;border-top:3px solid #89898d;}
     .panel {padding:16px;}
-    .strip.playback {border-top-color:#a48cee;}
-    .strip.output {border-top-color:#ed7385;}
-    .strip .category {color:mix(currentColor,#0abc94,0.58);font-size:11px;font-weight:bold;letter-spacing:1px;}
-    .strip.output .category {color:mix(currentColor,#f35370,0.62);}
-    .strip.playback .category {color:mix(currentColor,#9981ec,0.69);}
+    .strip .category {font-size:11px;font-weight:bold;letter-spacing:1px;}
     .sub {opacity:0.8;font-size:12px;font-weight:600;}
     .channel {font-size:19px;font-weight:700;}
     .numeric {font-family:monospace;font-size:12px;}
     .gain {font-family:monospace;font-weight:bold;font-size:15px;padding:2px;}
     .tag {font-weight:bold;}
-    .strip switch:checked {background:#12816d;}
     scale.fader {padding:10px 7px;}
     scale.fader trough {min-width:6px;background:alpha(currentColor,0.17);}
     scale.fader highlight {background:transparent;border:none;}
     scale.fader slider {min-height:30px;min-width:26px;border-radius:5px;
-        background-image:linear-gradient(to bottom,#dce6f2 45%,#354457 46%,#354457 54%,#dce6f2 55%);
-        border:1px solid #7e8a99;}
-    scale.fader:hover slider {border:1px solid #19bb98;}
+    background-image:linear-gradient(to bottom,#e5e5e7 45%,#333335 46%,#333335 54%,#e5e5e7 55%);
+    border:1px solid #888888;}
+    scale.fader:hover slider {border:1px solid #88888d;}
     .strip scale.pan trough {background:alpha(currentColor,0.25);border:none;}
-    .strip scale.pan slider, .strip switch slider {background:#d8e1ee;border:1px solid #76859a;}
+    .strip scale.pan slider, .strip switch slider {background:#e5e5e7;border:1px solid #88888d;}
     .strip switch:not(:checked) {background:alpha(currentColor,0.2);}
-    .strip scale.pan slider:hover {background:#58e2c4;}
+    .strip scale.pan slider:hover {background:#c9c9cb;}
+    .stripe {background:#89898d;}
+    .mix-window.dark .panel, .mix-window.dark .strip {background:#262628;border-color:#414144;}
+    .mix-window.dark .strip {border-top-color:#59595c;}
+    .mix-window.dark .strip.output {background:#2d2d30;border-top-color:#858589;}
+    .mix-window.dark .category {color:#bdbdc2;}
+    .mix-window.dark .strip button:not(.muted):not(.solo):not(.selected) {background:#3a3a3e;color:#eeeef0;}
+    .mix-window.dark .strip button:hover:not(.muted):not(.solo):not(.selected) {background:#48484d;}
+    .mix-window.dark entry {background:#1d1d20;border:1px solid #414146;}
+    .mix-window.dark scale.fader slider {background-image:linear-gradient(to bottom,#efefef,#c4c4c7 44%,#333 45%,#333 55%,#ccc 56%,#eee);}
+    .mix-window button.selected,.mix-window button.selected:disabled,.mix-window .section button.choice:checked {background:#af1730;color:white;opacity:1;}
+    .mix-window.graphite button.selected,.mix-window.graphite button.selected:disabled,.mix-window.graphite .section button.choice:checked {background:@theme_fg_color;color:@theme_bg_color;}
+    .mix-window.graphite.dark button.selected,.mix-window.graphite.dark .section button.choice:checked {background:#c9c9cb;color:#1a1a1d;}
+    .mix-window .nav button.selected {background:transparent;border-bottom-color:#e22841;color:inherit;}
+    .mix-window.graphite .nav button.selected {background:transparent;border-bottom-color:currentColor;color:inherit;}
+    .mix-window scale.horizontal highlight,.mix-window switch:checked,.mix-window check:checked {background:#e22841;color:white;}
+    .mix-window.graphite scale.horizontal highlight,.mix-window.graphite switch:checked,.mix-window.graphite check:checked {background:alpha(@theme_fg_color,0.78);color:@theme_bg_color;}
     """)
     for win in G.Window.list_toplevels():
         if win.has_css_class("mix-window"):
             palette(win)
 
 def palette(win):
+    if prefs.scheme=='graphite':win.add_css_class('graphite')
+    else:win.remove_css_class('graphite')
+    if hasattr(win,'brand_icon'):win.brand_icon.queue_draw()
     for mode in ("dark","light"):
         win.remove_css_class(mode)
     if prefs.theme in ("dark","light"):
@@ -176,7 +165,8 @@ def settings_content(app,w,b):
     while child:=b.get_first_child():
         b.remove(child)
     w.set_title(tr('Einstellungen'))
-    b.append(ui.box(desk.brand(),ui.text('Einstellungen','brand')))
+    w.brand_icon=desk.brand()
+    b.append(ui.box(w.brand_icon,ui.text('Einstellungen','brand')))
     message=ui.text('','caption',True)
 
     def change(button,key,value,choices):
@@ -186,13 +176,14 @@ def settings_content(app,w,b):
         try:
             prefs.save(value if key=='language' else prefs.language,
                        value if key=='theme' else prefs.theme,
-                       value if key=='icon' else prefs.icon)
+                       value if key=='icon' else prefs.icon,
+                       colour=value if key=='scheme' else prefs.scheme)
         except OSError as e:
             choices[current].set_active(True)
             message.set_text(str(e))
             return
         message.set_text('')
-        if key=='theme':
+        if key in ('theme','scheme'):
             theme()
         elif key=='language':
             settings_content(app,w,b)
@@ -217,8 +208,9 @@ def settings_content(app,w,b):
 
     language,w.languages=select('Sprache','language',{'de':'Deutsch','en':'English'})
     mode,w.themes=select('Darstellung','theme',{'system':'System','dark':'Dunkel','light':'Hell'})
+    scheme,w.schemes=select('Farbschema','scheme',{'scarlett':'Scarlett Red','graphite':'Graphite'})
     style,w.icons=select('Tray-Symbol','icon',{'red':'Mixer · Rot','white':'Mixer · Weiss','speaker':'Lautsprecher'})
-    share=G.CheckButton(label=tr('Sprache, Design und Tray-Symbol teilen'),active=prefs.sync_display)
+    share=G.CheckButton(label=tr('Sprache, Design, Farbschema und Tray-Symbol teilen'),active=prefs.sync_display)
     def sharing(check):
         try:
             prefs.save(prefs.language,prefs.theme,share=check.get_active())
@@ -227,7 +219,7 @@ def settings_content(app,w,b):
             with check.handler_block(handler):check.set_active(prefs.sync_display)
             message.set_text(str(e))
     handler=share.connect('toggled',sharing)
-    b.append(ui.panel('Oberfläche','input',language,G.Separator(),mode,share))
+    b.append(ui.panel('Oberfläche','input',language,G.Separator(),mode,G.Separator(),scheme,share))
     b.append(ui.panel('Infobereich','usb',style,ui.text('Mausrad ±1 dB · Mittelklick schaltet Mute um','caption')))
 
     def change_login(button):

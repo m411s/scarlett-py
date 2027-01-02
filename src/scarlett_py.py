@@ -112,7 +112,8 @@ class Mixer:
         self.settings.set_tooltip_text('Ctrl+,')
         self.reload=button('Neu laden',self.reload_state)
         self.device_label=label('Scarlett 6i6 Gen 2',style='device',expand=True)
-        head=row(desk.brand(),label('scarlett-py',0,'brand'),self.device_label,self.status,self.lock,self.settings)
+        self.win.brand_icon=desk.brand()
+        head=row(self.win.brand_icon,label('scarlett-py',0,'brand'),self.device_label,self.status,self.lock,self.settings)
         sc=G.ScrolledWindow(vexpand=True,child=self.body)
         self.adaptive=[]
         self.viewport=sc.get_hadjustment()

@@ -54,7 +54,7 @@ with patch.object(api,'read',side_effect=lambda:raw),patch.object(api,'write',si
     card=next(w for w in walk(m.body) if w.has_css_class('strip') and any(isinstance(t,G.Label) and t.get_text()=='IN 3 + 4' for t in walk(w)))
     import prefs,json
     prefs.save('en','dark','white',share=True)
-    assert json.loads(prefs.shared.read_text())==dict(language='en',theme='dark',icon='white')
+    assert json.loads(prefs.shared.read_text())==dict(language='en',theme='dark',scheme='scarlett',icon='white')
     prefs.shared.write_text(json.dumps(dict(language='de',theme='light',icon='red',monitor_link=True)))
     assert prefs.pull() and not prefs.monitor_link and prefs.theme=='light'
     prefs.save('de','system',share=False)

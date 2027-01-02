@@ -1,3 +1,4 @@
+import prefs
 import listen
 import monitors
 import pairs
@@ -7,12 +8,13 @@ from meters import Bar
 
 def brand():
     def draw(widget,ctx,width,height):
-        ctx.set_source_rgb(.27,.85,.71)
+        red=prefs.scheme=='scarlett'
+        ctx.set_source_rgb(*((.84,.09,.19) if red else (.77,.79,.81)))
         from math import pi
         for x,y,angle in ((25,9,-pi/2),(25,25,0),(9,25,pi/2),(9,9,pi)):
             ctx.arc(x,y,9,angle,angle+pi/2)
         ctx.fill()
-        ctx.set_source_rgb(.05,.18,.17)
+        ctx.set_source_rgb(*((1,1,1) if red else (.12,.13,.14)))
         for x,y in [(9,12),(17,21),(25,15)]:
             ctx.rectangle(x-1,7,2,20)
             ctx.rectangle(x-3,y-3,6,7)
@@ -55,8 +57,8 @@ class Vertical(Bar):
     def draw(self,area,c,w,h):
         for i in range(60):
             db=i-60
-            rgb=(1,.22,.32) if db>=-3 else (1,.74,.2) if db>=-12 else (.27,.86,.70)
-            c.set_source_rgb(*(rgb if self.level>db else (.21,.26,.32)))
+            rgb=(1,.22,.32) if db>=-3 else (1,.74,.2) if db>=-12 else (.45,.76,.57)
+            c.set_source_rgb(*(rgb if self.level>db else (.235,.24,.25)))
             c.rectangle(0,h-(i+1)*h/60,w,h/60-.7)
             c.fill()
         if self.peak>-60:

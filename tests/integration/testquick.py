@@ -19,6 +19,9 @@ for lang,t in [(1,2),(0,1),(1,0)]:
     q.settings(app)
     w=app.settings_win
     w.languages[lang].set_active(True)
+    w.schemes[t%2].set_active(True)
+    assert prefs.scheme==['scarlett','graphite'][t%2]
+    assert w.has_css_class('graphite')==bool(t%2)
     w.themes[t].set_active(True)
     w.login.set_active(t==2)
     w.icons[t].set_active(True)

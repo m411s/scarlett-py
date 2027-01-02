@@ -12,6 +12,9 @@ Neither project is affiliated with Focusrite.
 - Inspect peak meters, routing, USB capture assignments and device diagnostics.
 - Adjust monitor volume with the tray wheel or toggle mute with a middle click on supported desktops.
 - Choose English or German and a system, light or dark theme.
+- In **Settings → Colour scheme**, choose **Scarlett Red** (default) or
+  **Graphite** independently of the theme and tray icon. Level meters,
+  mute and solo retain their signal colours.
 
 ## Run on Linux
 
@@ -52,7 +55,7 @@ configuration root. Preserve existing destinations. Update the login
 entry to launch `src/scarlett_py.py --tray`.
 
 Opt into display sharing in each participating app. The shared file
-`scarlett-shared/appearance.json` contains only language, theme and icon.
+`scarlett-shared/appearance.json` contains only language, theme, colour scheme and icon.
 Updated frontends coordinate writes via `scarlett-shared/control.lock` under
 the same configuration root. During isolation, use the initiating app to
 clear mute and solo. Other ALSA tools can bypass this advisory lock.

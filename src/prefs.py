@@ -2,11 +2,12 @@ import json,os
 from pathlib import Path
 path=Path(os.environ.get('XDG_CONFIG_HOME') or Path.home()/'.config')/'scarlett-py/settings.json'
 def load():
-    global language,theme,icon,monitor_link,sync_display
+    global language,theme,scheme,icon,monitor_link,sync_display
     try:data=json.loads(path.read_text())
     except (OSError,ValueError):data={}
     sync_display=data.get('sync_display') is True
     monitor_link=data.get('monitor_link') is True
+    scheme="graphite" if data.get("scheme")=="graphite" else "scarlett"
     icon=data.get('icon','red')
     if icon not in ('red','white','speaker'):icon='red'
     language='en'  if data.get('language')=='en' else 'de'
@@ -14,28 +15,29 @@ def load():
     if theme not in ('system','dark','light'):theme='system'
 shared=path.parent.parent/'scarlett-shared/appearance.json'
 def pull():
-    global language,theme,icon
+    global language,theme,scheme,icon
     if not sync_display:return False
     try:
         d=json.loads(shared.read_text())
-        values=d['language'],d['theme'],d['icon']
+        values=d['language'],d['theme'],d['icon'],d.get('scheme','scarlett')
     except (OSError,ValueError,TypeError,KeyError):return False
-    if values[0] not in ('de','en') or values[1] not in ('system','dark','light') or values[2] not in ('red','white','speaker'):return False
-    if values==(language,theme,icon):return False
-    language,theme,icon=values
+    if values[0] not in ('de','en') or values[1] not in ('system','dark','light') or values[2] not in ('red','white','speaker') or values[3] not in ('scarlett','graphite'):return False
+    if values==(language,theme,icon,scheme):return False
+    language,theme,icon,scheme=values
     return True
 load()
 pull()
-def save(lang,mode,style=None,linked=None,share=None):
+def save(lang,mode,style=None,linked=None,share=None,colour=None):
+    colour=scheme if colour is None else colour
     sync=sync_display if share is None else share
-    if sync and (not shared.exists() or (sync_display and (lang,mode,style or icon)!=(language,theme,icon))):
+    if sync and (not shared.exists() or (sync_display and (lang,mode,style or icon,colour)!=(language,theme,icon,scheme))):
         shared.parent.mkdir(parents=True,exist_ok=True)
         temp=shared.with_suffix(f'.{os.getpid()}.tmp')
-        temp.write_text(json.dumps(dict(language=lang,theme=mode,icon=style or icon)))
+        temp.write_text(json.dumps(dict(language=lang,theme=mode,scheme=colour,icon=style or icon)))
         temp.replace(shared)
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(dict(language=lang,theme=mode,icon=style or icon,sync_display=sync,
+    tmp.write_text(json.dumps(dict(language=lang,theme=mode,scheme=colour,icon=style or icon,sync_display=sync,
                                    monitor_link=monitor_link if linked is None else linked)))
     tmp.replace(path)
     load()
@@ -43,7 +45,8 @@ def save(lang,mode,style=None,linked=None,share=None):
 
 words=dict(line.split('|',1) for line in """Synchronisiert|Locked
 Eine andere App schreibt gerade oder verwendet Mute/Solo.|Another mixer is writing or using mute/solo.
-Sprache, Design und Tray-Symbol teilen|Share language, theme and tray icon
+Farbschema|Colour scheme
+Sprache, Design, Farbschema und Tray-Symbol teilen|Share language, theme, colour scheme and tray icon
 Diagnose|Diagnostics
 Kanäle|Channels
 Mute / Solo aktiv|Mute / solo active
