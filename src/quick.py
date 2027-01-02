@@ -167,6 +167,12 @@ def settings_content(app,w,b):
     w.set_title(tr('Einstellungen'))
     w.brand_icon=desk.brand()
     b.append(ui.box(w.brand_icon,ui.text('Einstellungen','brand')))
+    if not hasattr(app,'updates'):
+        from update_ui import Controller
+        app.updates=Controller(app)
+    w.update_panel=ui.box(vertical=True)
+    app.updates.render(w.update_panel)
+    b.append(ui.panel('Updates','usb',w.update_panel))
     message=ui.text('','caption',True)
 
     def change(button,key,value,choices):

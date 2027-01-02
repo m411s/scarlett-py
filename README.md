@@ -8,7 +8,7 @@ Neither project is affiliated with Focusrite.
 
 - Monitor live inputs through the interface without starting a recording session.
 - Mix mono channels or stereo pairs, adjust level and pan, and use mute and solo.
-- Set Line/Inst and Pad for inputs 1 and 2. Link monitor gains while preserving their offset.
+- Set Line/Inst and Pad for inputs 1 and 2. Link OUT 1 and 2 to use one monitor fader while preserving their gain offset, separate meters, mute and solo controls.
 - Inspect peak meters, routing, USB capture assignments and device diagnostics.
 - Adjust monitor volume with the tray wheel or toggle mute with a middle click on supported desktops.
 - Choose English or German and a system, light or dark theme.
@@ -41,6 +41,29 @@ Use Ctrl+1 through Ctrl+8 to switch pages and Ctrl+, for settings. Start with
 `--tray` for background operation. Enable login startup in Settings on a
 desktop with a tray host. Disable it before moving or removing the checkout.
 Choose Quit in the tray to stop the application.
+
+## Updates and Linux packages
+
+Use **Settings → Updates** or **Check for updates** in the tray. The app
+checks the latest stable release of `m411s/scarlett-py` one minute after
+startup and every four hours thereafter. Turn off **Check automatically**
+to check manually. This preference is stored in a separate `auto-update`
+file. GitHub receives the usual HTTPS request information including the
+app version and IP address. No mixer settings or device IDs are sent.
+
+**Update now** downloads the Linux ZIP, verifies the release SHA-256 and
+checks the GitHub asset digest when available. A standalone installation
+backs up replaced source files under `before-<version>-*` before installing.
+The app preserves configuration and unrelated files and rolls back file
+changes on installation errors. Finish pending edits, clear mute and solo,
+then choose **Restart now**. Use Git to update a source checkout.
+
+Build a distribution with `python3 packaging/package.py`. The Release packages
+workflow tests the Linux ZIP and uploads it with `SHA256SUMS.txt`. A matching
+version tag prepares a draft, which must be published before clients see it.
+The ZIP requires the distribution packages above. Extract it into a writable
+folder and run `/usr/bin/python3 src/scarlett_py.py`. Check the installed version
+with `/usr/bin/python3 src/scarlett_py.py --version`.
 
 ## Compatibility and privacy
 

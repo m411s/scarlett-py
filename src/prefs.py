@@ -43,7 +43,26 @@ def save(lang,mode,style=None,linked=None,share=None,colour=None):
     load()
     pull()
 
-words=dict(line.split('|',1) for line in """Synchronisiert|Locked
+words=dict(line.split('|',1) for line in """Nach Updates suchen|Check for updates
+Update verfügbar|Update available
+Automatisch nach Updates suchen|Check automatically
+Installiert|Installed
+Neuester Release|Latest release
+Versionshinweise|Release notes
+Jetzt aktualisieren|Update now
+Jetzt neu starten|Restart now
+DEB in der Paketverwaltung öffnen|Open DEB in package manager
+DMG laden und öffnen|Download and open DMG
+GitHub wird geprüft…|Checking GitHub…
+Auf dem neuesten Stand|Up to date
+Wird heruntergeladen und geprüft…|Downloading and verifying…
+Installiert. Neustart ausstehend.|Installed. Restart when ready.
+Installation vor dem Neustart abschliessen.|Finish installation before restarting.
+Vor dem Neustart Änderungen abschliessen und Mute/Solo aufheben.|Finish pending edits and clear mute/solo before restarting.
+Update fehlgeschlagen|Update failed
+Noch kein Release veröffentlicht|No published release yet
+App jetzt neu starten?|Start a new session now?
+Synchronisiert|Locked
 Eine andere App schreibt gerade oder verwendet Mute/Solo.|Another mixer is writing or using mute/solo.
 Farbschema|Colour scheme
 Sprache, Design, Farbschema und Tray-Symbol teilen|Share language, theme, colour scheme and tray icon
@@ -92,7 +111,7 @@ scarlett-py öffnen|Open scarlett-py
 Fenster ausblenden|Hide window
 Bei Anmeldung starten|Start at login
 Beenden|Quit
-Beide Fader gemeinsam bewegen. Der Pegelunterschied bleibt erhalten.|Move both faders together and preserve the level difference.
+Ein Fader für beide Ausgänge. Der Pegelunterschied bleibt erhalten.|Use one fader for both outputs and preserve the level difference.
 Monitore stummschalten|Mute monitors
 Einstellungen|Settings
 Tray-Symbol|Tray icon

@@ -8,6 +8,10 @@ with patch.object(Gtk,'main'),patch.object(AI.Indicator,'set_status'):
     state=runpy.run_path('indicator.py')
     update=state['update']
     update('on -25 -27')
+    update('update-yes')
+    assert state['updates_item'].get_label()=='Update verfügbar'
+    update('update-no')
+    assert state['updates_item'].get_label()=='Nach Updates suchen'
     assert state['mute'].get_active()
     assert 'L -25' in state['volume'].get_label()
     update('mixed locked')

@@ -11,3 +11,5 @@ appearance.json
 listen-*.json
 control-*.txt
 *.wav
+
+/dist/

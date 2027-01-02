@@ -45,6 +45,10 @@ def render():
     indicator.set_icon_full(name,'scarlett-py')
 def update(line):
     global status,gain
+    if line in ("update-yes","update-no"):
+        labels[updates_item]="Update verfügbar" if line=="update-yes" else "Nach Updates suchen"
+        updates_item.set_label(tr(labels[updates_item]))
+        return True
     if line=="refresh":
         prefs.load()
         prefs.pull()
@@ -63,6 +67,7 @@ def update(line):
 
 menu.append(Gtk.SeparatorMenuItem())
 command('Einstellungen','settings')
+updates_item=command('Nach Updates suchen','updates')
 toggle=Gtk.CheckMenuItem(label=tr('Bei Anmeldung starten'))
 labels[toggle]='Bei Anmeldung starten'
 toggle.set_active(entry.exists())
