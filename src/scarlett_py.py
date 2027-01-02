@@ -6,6 +6,11 @@ if __name__ == "__main__" and sys.argv[1:] == ["--version"]:
     sys.exit(0)
 
 from pathlib import Path
+if __name__ == "__main__" and "--probe" not in sys.argv:
+    import recovery
+    if recovery.supervise(Path(__file__).resolve().parent, [sys.executable, *sys.argv]):
+        os.execv(sys.executable, [sys.executable, *sys.argv])
+
 import gi
 gi.require_version('Gtk','4.0')
 from gi.repository import Gtk as G, Gdk, GLib
@@ -517,12 +522,15 @@ def tray_start(app):
         proc.stdin.close()
         if hasattr(app,'mixer'):app.mixer.meters.stop.set()
     app.connect('shutdown',shutdown)
+    app.tray_initialized=True
 
 def activate(app):
     if app.background:
         app.background=False
-        return
-    start(app)
+    else:
+        start(app)
+    if os.environ.get("SCARLETT_PY_TRIAL") and getattr(app,"tray_initialized",False):
+        GLib.idle_add(recovery.healthy, Path(__file__).resolve().parent)
 
 def start(app):
     if hasattr(app,'mixer'):

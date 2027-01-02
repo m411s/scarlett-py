@@ -7,6 +7,7 @@ import prefs
 from prefs import tr
 import sections as ui
 import updates
+import recovery
 
 
 class Controller:
@@ -98,6 +99,19 @@ class Controller:
         self.app.release()
         return False
 
+    def restore(self, _):
+        if self.busy or self.ready:
+            return
+        try:
+            recovery.restore(updates.ROOT)
+            self.ready = True
+            self.schedule()
+            self.error = ""
+            self.message = "Vorherige Version wiederhergestellt. Neustart ausstehend."
+        except Exception as error:
+            self.error = str(error)
+        self.refresh()
+
     def restart(self, _):
         mixer = getattr(self.app, "mixer", None)
         if ((mixer and (getattr(mixer, "modes", None) or
@@ -139,6 +153,10 @@ class Controller:
             button.connect("clicked", lambda _: self.check(True))
             row.append(button)
         box.append(row)
+        if not self.ready and not self.busy and (updates.ROOT / recovery.PREVIOUS).is_file():
+            restore = G.Button(label=tr("Vorherige Version wiederherstellen"))
+            restore.connect("clicked", self.restore)
+            box.append(restore)
         if self.release and self.release.get("body"):
             expander = G.Expander(label=tr("Versionshinweise"))
             expander.set_child(G.Label(label=self.release["body"], wrap=True, selectable=True,

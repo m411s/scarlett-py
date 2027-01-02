@@ -58,6 +58,17 @@ The app preserves configuration and unrelated files and rolls back file
 changes on installation errors. Finish pending edits, clear mute and solo,
 then choose **Restart now**. Use Git to update a source checkout.
 
+Starting with updates installed by 0.3.1, the standalone updater keeps a
+journal alongside the application files. Leave the hidden update files and
+backup directory together. After an interruption, launch the app normally
+to restore the verified files before loading the UI. If the first launch
+exits early or fails to reach the GTK event loop within 45 seconds, the
+updater restores the previous version and launches it once.
+
+After a successful launch, choose **Settings → Updates → Restore previous
+version**, then **Restart now**. This consumes the recovery entry and leaves
+your preferences unchanged. Updates installed by 0.3.0 lack the journal.
+
 Build a distribution with `python3 packaging/package.py`. The Release packages
 workflow tests the Linux ZIP and uploads it with `SHA256SUMS.txt`. A matching
 version tag prepares a draft, which must be published before clients see it.

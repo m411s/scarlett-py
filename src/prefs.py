@@ -51,6 +51,8 @@ Neuester Release|Latest release
 Versionshinweise|Release notes
 Jetzt aktualisieren|Update now
 Jetzt neu starten|Restart now
+Vorherige Version wiederherstellen|Restore previous version
+Vorherige Version wiederhergestellt. Neustart ausstehend.|Previous version restored. Restart when ready.
 DEB in der Paketverwaltung öffnen|Open DEB in package manager
 DMG laden und öffnen|Download and open DMG
 GitHub wird geprüft…|Checking GitHub…
