@@ -65,9 +65,10 @@ def clear(m):
     except Exception as e:
         m.notice.set_text(tr(str(e)))
 
-def master_mute(m):
-    modes={k:v for k,v in m.modes.items() if k!=OUTPUT}
-    keys=[line(1),line(2)]
+def master_mute(m,bus=OUTPUT):
+    modes={k:v for k,v in m.modes.items() if k!=bus}
+    first=3 if bus==SECOND else 1
+    keys=[line(first),line(first+1)]
     value='off' if all(m.snap[1][k]=='on' for k in keys) else 'on'
     try:
         apply(m,{**m.base,**dict.fromkeys(keys,value)},modes)
@@ -107,8 +108,8 @@ def _apply(m,logical,modes):
     m.base=logical.copy()
 
 def toggle(m,bus,slots,mode):
-    if bus==OUTPUT and len(slots)==2 and mode=='M':
-        return master_mute(m)
+    if bus in OUTPUTS and len(slots)==2 and mode=='M':
+        return master_mute(m,bus)
     modes={k:v.copy() for k,v in m.modes.items()}
     flags=modes.setdefault(bus,{})
     data=m.base.copy()

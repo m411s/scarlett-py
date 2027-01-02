@@ -344,7 +344,7 @@ class Mixer:
     def show(self,page):
         self.adaptive=[]
         self.monitor_faders={}
-        self.refresh_master=None
+        self.refresh_master={}
         self.sends={}
         if self.page!=page:
             try:
@@ -387,12 +387,16 @@ class Mixer:
             parts.append(ui.panel('Monitorausgänge','output',row(monitors.toggle(self),monitors.master(self)),
                                   ui.text('Pegel wirken sofort. Quellen mit Übernehmen bestätigen.','caption')))
             for first in (1,3):
+                if first==3:
+                    controls=row(monitors.toggle(self,first))
+                    if monitors.linked(first):controls.append(monitors.master(self,first=first))
+                    parts.append(ui.panel('OUT 3 + 4','output',controls))
                 def output_card(i):
                     k=routes[i-1]
                     gain=next(name for name in self.d if name.startswith(f'Line {i:02} ('))
                     return ui.panel(f'OUT {i}   '+('L' if i%2 else 'R')+'    ·    '+self.base[k],'output',
                                     row(self.control(k),listen.controls(self,listen.OUTPUT if i<3 else listen.SECOND,[i])),
-                                    *([] if i<=2 and prefs.monitor_link else [self.control(gain)]),self.meters.line(k))
+                                    *([] if monitors.linked(first) else [self.control(gain)]),self.meters.line(k))
                 parts.append(ui.columns(output_card(first),output_card(first+1)))
             parts.append(ui.routing(self,'S/PDIF','digital',routes[4:6],'S/PDIF'))
         elif page=='Eingänge':

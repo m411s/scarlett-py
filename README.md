@@ -49,6 +49,10 @@ Check that **OUT 1 / 2** is routed to **Mix A / Mix B**. Enable **OUT 1 + 2 · S
 to share one monitor fader, one **M** button and one **S** button. The fader
 preserves the gain offset, and the meters show left and right separately. No recording session is required.
 
+Select **1 + 2** or **3 + 4** next to **OUT** to switch the mixer view without
+changing routing or levels. Each pair remembers its own Stereo setting.
+The tray and Monitors page always control OUT 1 + 2. S/PDIF remains routing-only.
+
 <details>
 <summary>Desktop controls and appearance</summary>
 
