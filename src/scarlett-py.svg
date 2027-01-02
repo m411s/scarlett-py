@@ -1,5 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-<rect x="1" y="3" width="30" height="26" rx="6" fill="#d32e48"/>
-<path stroke="#fff" stroke-width="2" d="M9 8v16M16 8v16M23 8v16"/>
-<path stroke="#fff" stroke-width="5" d="M9 11v5M16 17v5M23 10v5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="red" x2="0" y2="1">
+<stop stop-color="#f32e46"/>
+<stop offset="1" stop-color="#bd0827"/>
+</linearGradient>
+<linearGradient id="dark" x2="0" y2="1">
+<stop stop-color="#36383d"/>
+<stop offset="1" stop-color="#111216"/>
+</linearGradient>
+<linearGradient id="metal" x2="0" y2="1">
+<stop stop-color="#f3f4f7"/>
+<stop offset="1" stop-color="#92959e"/>
+</linearGradient>
+</defs>
+<rect x="0" y="22" width="128" height="86" rx="16" fill="#91051d"/>
+<rect x="0" y="19" width="128" height="85" rx="16" fill="url(#red)"/>
+<rect x="6" y="34" width="116" height="62" rx="10" fill="#191a1e"/>
+<circle cx="37" cy="65" r="23" fill="#08090a"/>
+<circle cx="37" cy="65" r="20" fill="url(#metal)"/>
+<circle cx="37" cy="65" r="16" fill="url(#dark)"/>
+<path d="M34 59L30 53" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="91" cy="65" r="23" fill="#08090a"/>
+<circle cx="91" cy="65" r="20" fill="url(#metal)"/>
+<circle cx="91" cy="65" r="16" fill="url(#dark)"/>
+<path d="M94 59L98 53" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="64" cy="86" r="3" fill="#ff3644"/>
 </svg>

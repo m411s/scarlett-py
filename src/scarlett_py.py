@@ -91,7 +91,7 @@ def group(*children):
 
 class Mixer:
     def __init__(self,app):
-        self.win=G.ApplicationWindow(application=app,title='scarlett-py',default_width=1120,default_height=810)
+        self.win=G.ApplicationWindow(application=app,icon_name='io.github.m411s.ScarlettPy',title='scarlett-py',default_width=1120,default_height=810)
         self.win.add_css_class("mix-window")
         quick.palette(self.win)
         self.status=label('',0,'tag')

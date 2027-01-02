@@ -7,21 +7,8 @@ from gi.repository import Gtk as G
 from meters import Bar
 
 def brand():
-    def draw(widget,ctx,width,height):
-        red=prefs.scheme=='scarlett'
-        ctx.set_source_rgb(*((.84,.09,.19) if red else (.77,.79,.81)))
-        from math import pi
-        for x,y,angle in ((25,9,-pi/2),(25,25,0),(9,25,pi/2),(9,9,pi)):
-            ctx.arc(x,y,9,angle,angle+pi/2)
-        ctx.fill()
-        ctx.set_source_rgb(*((1,1,1) if red else (.12,.13,.14)))
-        for x,y in [(9,12),(17,21),(25,15)]:
-            ctx.rectangle(x-1,7,2,20)
-            ctx.rectangle(x-3,y-3,6,7)
-        ctx.fill()
-    icon=G.DrawingArea(content_width=34,content_height=34,valign=G.Align.CENTER)
-    icon.set_draw_func(draw)
-    return icon
+    from login import root
+    return G.Image(file=str(root/'scarlett-py.svg'), pixel_size=34, valign=G.Align.CENTER)
 
 def ruler(output):
     def draw(widget,ctx,width,height):

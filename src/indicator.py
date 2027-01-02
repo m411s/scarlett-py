@@ -12,7 +12,7 @@ if '--enable' in sys.argv:
     autostart(True)
     sys.exit()
 
-indicator=AI.Indicator.new('scarlett-py',str(root/'scarlett-py.svg'),AI.IndicatorCategory.HARDWARE)
+indicator=AI.Indicator.new('scarlett-py',str(root/'scarlett-py-tray.svg'),AI.IndicatorCategory.HARDWARE)
 indicator.set_title('scarlett-py')
 menu=Gtk.Menu()
 labels={}
@@ -41,7 +41,7 @@ def render():
     if prefs.icon=='speaker':
         name='audio-volume-muted-symbolic' if status=='on' else 'audio-volume-high-symbolic'
     else:
-        name=str(root/('scarlett-py-white.svg' if prefs.icon=='white' else 'scarlett-py.svg'))
+        name=str(root/('scarlett-py-white.svg' if prefs.icon=='white' else 'scarlett-py-tray.svg'))
     indicator.set_icon_full(name,'scarlett-py')
 def update(line):
     global status,gain

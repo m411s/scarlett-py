@@ -1,2 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22">
-<g stroke="#fafafa" stroke-width="2" stroke-linecap="round"><path d="M4 3v16M11 3v16M18 3v16"/><path stroke-width="5" d="M4 7v2M11 13v2M18 6v2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<path d="M34 26L34 99" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="22" y="40" width="24" height="16" rx="4" fill="#fff"/>
+<path d="M64 26L64 99" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="52" y="74" width="24" height="16" rx="4" fill="#fff"/>
+<path d="M94 26L94 99" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="82" y="50" width="24" height="16" rx="4" fill="#fff"/>
+</svg>
