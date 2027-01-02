@@ -8,7 +8,7 @@ Neither project is affiliated with Focusrite.
 
 - Monitor live inputs through the interface without starting a recording session.
 - Mix mono channels or stereo pairs, adjust level and pan, and use mute and solo.
-- Set Line/Inst and Pad for inputs 1 and 2. Link monitor gains while preserving their offset.
+- Set Line/Inst and Pad for inputs 1 and 2. Link OUT 1 and 2 to use one monitor fader while preserving their gain offset, separate meters, mute and solo controls.
 - Inspect peak meters, routing, USB capture assignments and device diagnostics.
 - Adjust monitor volume with the tray wheel or toggle mute with a middle click on supported desktops.
 - Choose English or German and a system, light or dark theme.

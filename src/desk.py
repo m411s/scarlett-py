@@ -238,7 +238,7 @@ def desk(m,button):
                 gains=[max(0,v-d) for d in offset]
             m.live_controls(dict(zip(keys,gains)))
         if output:
-            monitors.bind(m,output_keys,keys[0],level,lambda _:None)
+            monitors.bind(m,output_keys,None if len(keys)==2 else keys[0],level,lambda _:None)
         else:
             level.connect('value-changed',changed)
         center=stack(level,ruler(output),meters,vertical=False,gap=5)
@@ -252,7 +252,11 @@ def desk(m,button):
                 for control in (level,pan,centre):
                     control.set_sensitive(False)
                     control.set_tooltip_text(tr('Zuerst die Kanaländerung übernehmen oder verwerfen.'))
-        mute=listen.controls(m,listen.OUTPUT if output else m.bus,slots)
+        if output and len(keys)==2:
+            mute=stack(title('L','sub'),listen.controls(m,listen.OUTPUT,[1]),
+                       title('R','sub'),listen.controls(m,listen.OUTPUT,[2]),vertical=False,gap=4)
+        else:
+            mute=listen.controls(m,listen.OUTPUT if output else m.bus,slots)
         hardware=[]
         for signal in signals:
             if signal not in ('Analogue 1','Analogue 2'):continue
@@ -313,8 +317,12 @@ def desk(m,button):
                         strip(f'{prefix} {n} + {n+1}',tag,[a,d],[s,slots.pop(j)],'L     •     R')
                         continue
                 strip(f'{prefix} {n}',tag,[a,b],[s],'mono')
-        for i,key in enumerate(output_keys,1):
-            strip('OUT '+str(i),'MONITOR',[key],[f'Analogue Output {i:02}'],('L' if i==1 else 'R')+'   ·   '+dest[i-1],True)
+        if prefs.monitor_link:
+            strip('OUT 1 + 2','MONITOR  ·  STEREO',output_keys,
+                  ['Analogue Output 01','Analogue Output 02'],f'L · {dest[0]}    R · {dest[1]}',True)
+        else:
+            for i,key in enumerate(output_keys,1):
+                strip('OUT '+str(i),'MONITOR',[key],[f'Analogue Output {i:02}'],('L' if i==1 else 'R')+'   ·   '+dest[i-1],True)
     rebuild()
     strips.set_homogeneous(True)
     scroll=G.ScrolledWindow(child=strips,hexpand=True,propagate_natural_width=False,min_content_width=184)
@@ -352,4 +360,4 @@ def desk(m,button):
         m.adaptive.append(adapt)
         adapt(m.viewport.get_page_size())
         return group
-    return stack(adaptive(buses,tabs),adaptive(pair_box,monitors.master(m)),nav,console,gap=6)
+    return stack(adaptive(buses,tabs),adaptive(pair_box,monitors.master(m,compact=prefs.monitor_link)),nav,console,gap=6)

@@ -44,15 +44,25 @@ with patch.object(api, 'read', side_effect=lambda: snapshot), patch.object(api, 
         assert len(writes) == count
         prefs.save('en', 'dark')
         assert prefs.monitor_link
-        l = m.monitor_faders[left][0]
-        r = m.monitor_faders[right][0]
-        for scale, target, expected in [(l, 94, [94,90]), (r, 120, [124,120]), (r, 127, [127,123]), (l, 0, [4,0]), (r, 100, [104,100])]:
-            scale.set_value(target)
-            assert [l.get_value(), r.get_value()] == expected
+        scales = [w for w in walk(m.body) if isinstance(w,api.G.Scale)
+                  and w.get_adjustment().get_upper()==127]
+        assert len(scales)==(3 if page=='Ausgänge' else 1)
+        level = scales[0]
+        if page=='Mixer':
+            assert level.get_orientation()==api.G.Orientation.VERTICAL
+            assert [sig for sig,_ in m.meters.bars if sig.startswith('Analogue Output')]==['Analogue Output 01','Analogue Output 02']
+            assert sum(w.has_css_class('output') and w.has_css_class('strip') for w in walk(m.body))==1
+        for target, expected in [(94,[94,90]), (124,[124,120]), (127,[127,123]), (0,[4,0]), (104,[104,100])]:
+            level.set_value(target)
+            assert level.get_value()==max(expected)
             assert quick.values(snapshot, quick.vol) == expected
             assert m.changes() == draft
         assert len(writes) == count + 5
+        box = next(w for w in walk(m.body) if isinstance(w, api.G.CheckButton) and w.get_label()=='OUT 1 + 2 · Stereo')
         box.set_active(False)
+        assert len(writes)==count+5
+        l = m.monitor_faders[left][0]
+        r = m.monitor_faders[right][0]
         r.set_value(98)
         assert writes[-1] == {right:98} and l.get_value() == 104
         r.set_value(100)

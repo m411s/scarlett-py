@@ -332,7 +332,8 @@ class Mixer:
 
     def output(self,i):
         k=next(k for k in self.d if k.startswith(f'Line {i:02} ('))
-        return row(label(k,24),self.control(f'Analogue Output {i:02}'),self.control(k),
+        gain=[] if i<=2 and prefs.monitor_link else [self.control(k)]
+        return row(label(k,24),self.control(f'Analogue Output {i:02}'),*gain,
                    listen.controls(self,listen.OUTPUT if i<3 else listen.SECOND,[i]))
 
     def show(self,page):
@@ -386,7 +387,7 @@ class Mixer:
                     gain=next(name for name in self.d if name.startswith(f'Line {i:02} ('))
                     return ui.panel(f'OUT {i}   '+('L' if i%2 else 'R')+'    ·    '+self.base[k],'output',
                                     row(self.control(k),listen.controls(self,listen.OUTPUT if i<3 else listen.SECOND,[i])),
-                                    self.control(gain),self.meters.line(k))
+                                    *([] if i<=2 and prefs.monitor_link else [self.control(gain)]),self.meters.line(k))
                 parts.append(ui.columns(output_card(first),output_card(first+1)))
             parts.append(ui.routing(self,'S/PDIF','digital',routes[4:6],'S/PDIF'))
         elif page=='Eingänge':

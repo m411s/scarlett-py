@@ -111,7 +111,7 @@ scarlett-py öffnen|Open scarlett-py
 Fenster ausblenden|Hide window
 Bei Anmeldung starten|Start at login
 Beenden|Quit
-Beide Fader gemeinsam bewegen. Der Pegelunterschied bleibt erhalten.|Move both faders together and preserve the level difference.
+Ein Fader für beide Ausgänge. Der Pegelunterschied bleibt erhalten.|Use one fader for both outputs and preserve the level difference.
 Monitore stummschalten|Mute monitors
 Einstellungen|Settings
 Tray-Symbol|Tray icon
