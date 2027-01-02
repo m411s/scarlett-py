@@ -47,6 +47,19 @@ with TemporaryDirectory() as folder,patch.object(listen,'filename',return_value=
     click('OUT 2','M')
     click('OUT 2','M')
     assert raw[0]==s
+    import prefs
+    prefs.monitor_link=True
+    x.show('Mixer')
+    output=next(c for c in walk(x.body) if c.has_css_class('output') and c.has_css_class('strip'))
+    assert [b.get_label() for b in walk(output) if b.has_css_class('ms')]==['M','S']
+    click('OUT 1 + 2','M')
+    assert all(raw[0][1][listen.line(i)]=='on' for i in (1,2))
+    click('OUT 1 + 2','M')
+    assert raw[0]==s
+    click('OUT 1 + 2','S')
+    assert x.modes[listen.OUTPUT]=={1:'S',2:'S'}
+    click('OUT 1 + 2','S')
+    assert listen.OUTPUT not in x.modes and raw[0]==s
     click('IN 3 + 4','M')
     assert raw[0][1]['Mix B Input 04']==raw[0][1]['Mix A Input 03']==0
     x.load()

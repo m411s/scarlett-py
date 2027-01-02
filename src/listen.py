@@ -107,18 +107,20 @@ def _apply(m,logical,modes):
     m.base=logical.copy()
 
 def toggle(m,bus,slots,mode):
+    if bus==OUTPUT and len(slots)==2 and mode=='M':
+        return master_mute(m)
     modes={k:v.copy() for k,v in m.modes.items()}
     flags=modes.setdefault(bus,{})
     data=m.base.copy()
     if bus in OUTPUTS:
-        i=slots[0]
-        if mode=='M':
-            data[line(i)]='off' if data[line(i)]=='on' else 'on'
-            flags.pop(i,None)
-        elif i in flags:flags.pop(i)
-        else:
-            flags[i]='S'
-            data[line(i)]='off'
+        solo=mode=='S' and not all(flags.get(i)=='S' for i in slots)
+        for i in slots:
+            if mode=='M':
+                data[line(i)]='off' if data[line(i)]=='on' else 'on'
+            else:
+                data[line(i)]='off'
+            if solo:flags[i]='S'
+            else:flags.pop(i,None)
     elif all(flags.get(i)==mode for i in slots):
         for i in slots:flags.pop(i,None)
     else:
@@ -127,7 +129,7 @@ def toggle(m,bus,slots,mode):
     try:
         apply(m,data,modes)
         if bus in OUTPUTS:
-            m.d[line(i)]=data[line(i)]
+            for i in slots:m.d[line(i)]=data[line(i)]
             import quick
             quick.publish(m.win.get_application(),m.snap)
         m.show(m.page)
@@ -144,7 +146,9 @@ def controls(m,bus,slots):
         b.set_sensitive(live)
         b.set_tooltip_text(name+' · '+tr('Sofort am Gerät') if live else tr('Zuerst die Quellen übernehmen.'))
         active=[flags.get(i)==mode for i in slots]
-        if bus in OUTPUTS and mode=='M':active=[m.base[line(slots[0])]=='on']
+        if bus in OUTPUTS and mode=='M':
+            data=m.snap[1] if len(slots)>1 else m.base
+            active=[data[line(i)]=='on' for i in slots]
         if any(active):
             b.add_css_class('muted' if mode=='M' else 'solo')
             if not all(active):b.set_label(mode+'·')

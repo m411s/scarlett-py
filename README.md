@@ -46,8 +46,8 @@ preference. Add `--tray` to start in the background.
 
 For direct monitoring, select **Mix A + B** and choose **Stereo** for **IN 3 + 4**.
 Check that **OUT 1 / 2** is routed to **Mix A / Mix B**. Enable **OUT 1 + 2 · Stereo**
-to use one monitor fader while keeping the left and right gain offset, separate
-meters, mute and solo controls. No recording session is required.
+to share one monitor fader, one **M** button and one **S** button. The fader
+preserves the gain offset, and the meters show left and right separately. No recording session is required.
 
 <details>
 <summary>Desktop controls and appearance</summary>

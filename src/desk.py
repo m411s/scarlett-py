@@ -243,7 +243,7 @@ def desk(m,button):
             level.connect('value-changed',changed)
         center=stack(level,ruler(output),meters,vertical=False,gap=5)
         center.set_halign(G.Align.CENTER)
-        slots=[int(signals[0][-2:])] if output else sorted({int(k[-2:]) for k in keys})
+        slots=[int(signal[-2:]) for signal in signals] if output else sorted({int(k[-2:]) for k in keys})
         if not output:
             affected=[f'Mix {bus} Input {i:02}' for i in slots for bus in m.bus]
             affected.extend(f'Mixer Input {i:02}' for i in slots)
@@ -252,11 +252,7 @@ def desk(m,button):
                 for control in (level,pan,centre):
                     control.set_sensitive(False)
                     control.set_tooltip_text(tr('Zuerst die Kanaländerung übernehmen oder verwerfen.'))
-        if output and len(keys)==2:
-            mute=stack(title('L','sub'),listen.controls(m,listen.OUTPUT,[1]),
-                       title('R','sub'),listen.controls(m,listen.OUTPUT,[2]),vertical=False,gap=4)
-        else:
-            mute=listen.controls(m,listen.OUTPUT if output else m.bus,slots)
+        mute=listen.controls(m,listen.OUTPUT if output else m.bus,slots)
         hardware=[]
         for signal in signals:
             if signal not in ('Analogue 1','Analogue 2'):continue
