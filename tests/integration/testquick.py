@@ -39,6 +39,16 @@ for lang,t in [(1,2),(0,1),(1,0)]:
     assert x.apply.get_label()==('Apply' if lang else 'Übernehmen')
     for page in x.pages:x.show(page)
     assert not x.changes()
+import updates
+with patch.object(updates,'latest',return_value=dict(tag_name='v99.0.0',body='Notes')):
+    app.updates.check()
+    spin()
+    assert app.updates.message=='Update verfügbar'
+    assert x.settings.get_label()=='Update available'
+    auto=w.update_panel.get_first_child().get_next_sibling().get_next_sibling()
+    auto.set_active(False)
+    assert not app.updates.automatic and app.updates.timer is None
+    assert app.updates.path.read_bytes()==b'off'
 w.close()
 spin()
 with patch.object(prefs,'save',side_effect=OSError('read only')) as save:

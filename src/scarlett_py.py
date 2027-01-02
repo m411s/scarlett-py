@@ -1,5 +1,10 @@
 #!/usr/bin/python3
 import os, re, subprocess, sys
+if __name__ == "__main__" and sys.argv[1:] == ["--version"]:
+    from updates import VERSION
+    print("scarlett-py", VERSION)
+    sys.exit(0)
+
 from pathlib import Path
 import gi
 gi.require_version('Gtk','4.0')
@@ -431,6 +436,9 @@ class Mixer:
 
 def tray_start(app):
     quick.theme()
+    from update_ui import Controller
+    app.updates=Controller(app)
+    app.updates.schedule()
     app.live_dev=None
     try:
         initial=read()
@@ -472,6 +480,9 @@ def tray_start(app):
             return True
         if action=='open':start(app)
         if action=='settings':quick.settings(app)
+        if action=='updates':
+            quick.settings(app)
+            app.updates.check()
         if action in ('volume','mute'):
             quick.action(app,sys.modules[__name__],action=='mute')
         if action=='refresh':

@@ -42,6 +42,29 @@ Use Ctrl+1 through Ctrl+8 to switch pages and Ctrl+, for settings. Start with
 desktop with a tray host. Disable it before moving or removing the checkout.
 Choose Quit in the tray to stop the application.
 
+## Updates and Linux packages
+
+Use **Settings → Updates** or **Check for updates** in the tray. The app
+checks the latest stable release of `m411s/scarlett-py` one minute after
+startup and every four hours thereafter. Turn off **Check automatically**
+to check manually. This preference is stored in a separate `auto-update`
+file. GitHub receives the usual HTTPS request information including the
+app version and IP address. No mixer settings or device IDs are sent.
+
+**Update now** downloads the Linux ZIP, verifies the release SHA-256 and
+checks the GitHub asset digest when available. A standalone installation
+backs up replaced source files under `before-<version>-*` before installing.
+The app preserves configuration and unrelated files and rolls back file
+changes on installation errors. Finish pending edits, clear mute and solo,
+then choose **Restart now**. Use Git to update a source checkout.
+
+Build a distribution with `python3 packaging/package.py`. The Release packages
+workflow tests the Linux ZIP and uploads it with `SHA256SUMS.txt`. A matching
+version tag prepares a draft, which must be published before clients see it.
+The ZIP requires the distribution packages above. Extract it into a writable
+folder and run `/usr/bin/python3 src/scarlett_py.py`. Check the installed version
+with `/usr/bin/python3 src/scarlett_py.py --version`.
+
 ## Compatibility and privacy
 
 Local settings, per-device permissions and isolation recovery files live under
